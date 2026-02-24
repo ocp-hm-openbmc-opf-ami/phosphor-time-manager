@@ -57,7 +57,7 @@ class Manager
     /** @brief The match of NTP security property change */
     std::vector<sdbusplus::bus::match_t> ntpSecMatches;
 
-    /** @brief Settings objects of intereset */
+    /** @brief Settings objects of interest */
     settings::Objects settings;
 
     /** @brief The current time mode */
