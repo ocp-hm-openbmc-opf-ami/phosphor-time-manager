@@ -21,7 +21,7 @@ using EpochTimeIntf = sdbusplus::server::object_t<
  *  @details A concrete implementation for
  * xyz.openbmc_project.Time.EpochTime DBus API for BMC's epoch time.
  */
-class BmcEpoch : public EpochTimeIntf, public PropertyChangeListner
+class BmcEpoch : public EpochTimeIntf, public PropertyChangeListener
 {
   public:
     BmcEpoch(sdbusplus::bus_t& bus, const char* objPath, Manager& manager) :
@@ -82,6 +82,11 @@ class BmcEpoch : public EpochTimeIntf, public PropertyChangeListner
   private:
     /** @brief The fd for time change event */
     int timeFd = -1;
+
+    /** @brief Snapshot of the last known epoch — updated on every clock
+     *         change so onTimeChange() can compute before/after delta.
+     */
+    std::chrono::microseconds previousEpoch{};
 
     /** @brief Initialize timerFd related resource */
     void initialize();

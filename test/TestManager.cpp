@@ -1,5 +1,4 @@
 #include "manager.hpp"
-#include "mocked_property_change_listener.hpp"
 #include "types.hpp"
 
 #include <sdbusplus/bus.hpp>
@@ -37,7 +36,9 @@ TEST_F(TestManager, propertyChanged)
         "xyz.openbmc_project.Time.Synchronization.Method.NTP");
     EXPECT_EQ(Mode::NTP, manager.getTimeMode());
 
-    ASSERT_DEATH(notifyPropertyChanged("invalid property", "whatever"), "");
+    // Invalid property should be ignored, mode stays unchanged
+    notifyPropertyChanged("invalid property", "whatever");
+    EXPECT_EQ(Mode::NTP, manager.getTimeMode());
 }
 
 } // namespace time
